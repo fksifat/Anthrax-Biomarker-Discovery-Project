@@ -1,0 +1,11 @@
+Identification of DEGs and Common Genetic Signatures of Anthrax Disease
+
+To identify anthrax-associated transcriptomic alterations, differential expression analysis was performed on the ComBat-harmonized expression matrix generated from the integrated GEO cohorts. Sample labels were assigned to two biological groups (control and anthrax-infected/intoxicated), and gene-level comparisons were conducted across these phenotypes. For each gene, Welch's t-test was applied to account for potential variance heterogeneity between groups, and raw p-values were adjusted for multiple testing using the Benjamini-Hochberg false discovery rate (FDR) procedure.
+
+Genes were defined as differentially expressed when they simultaneously met two criteria: adjusted p-value < 0.05 and absolute log fold-change > 0.5. This filtering strategy prioritized genes with both statistical significance and biologically meaningful expression shifts. The resulting ranked DEG table included, among others, genes such as GULP1, ACSS1, and GATAD2A within the significant fraction of the limma-derived output, and DEG profiles were visualized using volcano-plot-based summaries.
+
+To refine DEGs into robust disease signatures, a machine learning consensus approach was applied in the feature-selection stage. Candidate genes from DEG analysis were combined with genes selected by LASSO logistic regression, random forest feature importance, and recursive feature elimination (RFE). Genes retained by at least two selection methods were considered consensus biomarkers and exported as the final panel. Based on the project output file, the final consensus biomarker set consisted of ACSS1, EIF2AK3, and GULP1.
+
+A related functional-signature subset was then used for downstream biological interpretation through enrichment analysis, where the gene set GULP1, GATAD2A, and ACSS1 was evaluated against GO Biological Process and KEGG reference libraries. Collectively, this workflow links statistical DEG detection with machine-learning-based prioritization to derive common genetic signatures that characterize anthrax-associated host response patterns.
+
+In summary, the project identified DEGs through FDR-controlled differential analysis and distilled these signals into a compact anthrax signature panel, supporting both predictive modeling and pathway-level biological interpretation.

@@ -1,0 +1,11 @@
+Identification of Significant ML-Based DEGs
+
+To prioritize differentially expressed genes (DEGs) with the strongest classification relevance, a machine learning-driven feature selection framework was applied after transcript-level differential analysis. The harmonized expression matrix (samples x genes) and binary anthrax status labels were used as supervised learning inputs. Rather than relying on a single algorithm, the workflow integrated multiple feature-selection paradigms to capture complementary statistical and model-based evidence.
+
+First, LASSO logistic regression (L1 regularization) was used to identify genes with non-zero coefficients, thereby selecting sparse predictors with direct linear association to phenotype. Second, a random forest classifier was trained and genes exceeding the mean feature-importance threshold were retained as informative non-linear predictors. Third, recursive feature elimination (RFE) was performed to iteratively remove lower-contributing genes and preserve a reduced set of high-value variables.
+
+To define significant ML-based DEGs, the outputs of these methods were combined with DEG candidates from the differential-expression stage, and a consensus rule was applied: genes retained by at least two selection streams were considered robust ML-supported signatures. This majority-agreement strategy was used to reduce algorithm-specific instability and improve reproducibility of the final feature panel.
+
+According to the exported project output, the final significant ML-based DEG set comprised ACSS1, EIF2AK3, and GULP1. These genes represent the compact consensus biomarker panel used in downstream model construction and interpretation. In functional follow-up analyses, closely related signatures (including GULP1, GATAD2A, and ACSS1) were further interrogated with pathway and ontology enrichment to contextualize disease-associated biological processes.
+
+Overall, this ML-guided DEG prioritization step transformed a broader differential-expression candidate space into a concise and higher-confidence anthrax-associated signature panel suitable for predictive modeling and translational biomarker studies.
